@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciador de Tarefas</title>
+</head>
+<body>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1/locale/pt-br.js"></script>
+  <script>dayjs.locale('pt-br')</script>
+
+  <div id="app">
+    <form onsubmit="salvarAtividade(event)">
+      <div id="place" class="card-bg">
+        <p>&#128205;</p> 
+        Salvador, BA
+      </div>
+      <div class="fields">
+        <div class="field-wrapper">
+          <p>&#128210;</p>
+          <input 
+            type="text" 
+            placeholder="Qual a atividade?"
+            name="atividade"
+            required
+          >
+        </div>
+        
+        <div class="field-wrapper">
+          <p>&#128197;</p> 
+          <select name="dia">
+          </select>
+        </div>
+        
+        <div class="field-wrapper">
+          <p>&#128344;</p> 
+          <select name="hora">
+          </select>
+        </div>
+      </div>
+
+      <button>Salvar atividade</button>
+    </form>
+
+    <main>
+    <h1>Atividades</h1>
+
+    <section>
+    </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
