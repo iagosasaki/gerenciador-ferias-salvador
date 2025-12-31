@@ -1,3 +1,30 @@
+const getTrips = async () => {
+  try{
+    const response = await fetch('http:/localhost:3333/trips')
+    const data = await response.json()
+    return data
+  } catch(error){
+    console.error('Erro ao buscar /trips', error)
+  }
+}
+
+const postTrip = async (trip) =>{
+  try{
+    const response = await fetch('http://localhost:3333/trip', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(trip)
+    })
+
+    const data = await response.json()
+    console.log('Trip criada com sucesso', data)
+  } catch(error){
+    console.error('Erro ao tentar gravar nova trip', error)
+  }
+}
+
 const formatador = (data) => {
   return{
     dia: {
@@ -12,34 +39,14 @@ const formatador = (data) => {
   }
 }
 
-const atividade = {
-  nome: "Almoço", 
-  data: new Date("2025-07-08 21:33"),
-  finalizada: true
-}
-
-let atividades= [
-  atividade,
-  {
-    nome: 'Academia em grupo',
-    data: new Date("2025-07-08 21:33"),
-    finalizada: true
-  },
-  {
-    nome: 'Gamming session',
-    data: new Date("2025-07-08 21:33"),
-    finalizada: false
-  },
-]
-
 atividades = []
 
 const criarItemDeAtividade = (atividade) => {
 
-  let input = `<input onchange="concluirAtividade(event)" value ="${atividade.data}" type="checkbox" `
+  let input = `<input onchange="concluirAtividade(event)" value ="${atividade.id}" type="checkbox" `
   atividade.finalizada ? input += 'checked' : input += '>' 
 
-  const formatar = formatador(atividade.data)
+  const formatar = formatador(atividade.starts_at)
 
   return `
   <div class="card-bg">
@@ -48,7 +55,7 @@ const criarItemDeAtividade = (atividade) => {
     <p class="active">&#128077;</p>
     <p class="inactive">&#128078;</p>
 
-    <span>${atividade.nome}</span>
+    <span>${atividade.destination}</span>
 
     <time class="short">
       ${formatar.dia.semana.curto}.
@@ -66,17 +73,19 @@ const criarItemDeAtividade = (atividade) => {
   `
 }
 
-const atualizarListaDeAtividades = () => {
+const atualizarListaDeAtividades = async () => {
+  const trips = await getTrips()
+
   const section = document.querySelector('section')
   section.innerHTML = ''
-
-  if(atividades.length == 0){
-    section.innerHTML = `<p>Nenhuma atividade cadastrada.</p>`
-    return
+  
+  for(let trip of trips){
+    console.log(trip)
+    section.innerHTML += criarItemDeAtividade(trip)
   }
 
-  for(let atividade of atividades){
-    section.innerHTML += criarItemDeAtividade(atividade)
+  if(trips.length == 0){
+    section.innerHTML = `<p>Nenhuma atividade cadastrada.</p>`
   }
 }
 
@@ -91,24 +100,14 @@ const salvarAtividade = (event) => {
   const hora = dadosDoFormulario.get('hora') 
   let data = `${dia} ${hora}`
 
-  const novaAtividade = {
-    nome,
-    data: new Date(String(data)), 
-    finalizada: false
+  const novaTrip = {
+    destination: nome,
+    starts_at: new Date(String(data)), 
+    ends_at: new Date(String(data) + 60*60*1000)
   }
-  console.log(novaAtividade)
-
-  const atividadeExiste = atividades.find((atividade) => {
-    return atividade.data == novaAtividade.data
-  })
-
-  if(atividadeExiste){
-    return alert('Dia/Hora não disponível!')
-  }
-
-  atividades = [novaAtividade, ...atividades]
+  
+  postTrip(novaTrip)
   atualizarListaDeAtividades()
-  console.log(novaAtividade.data)
 }
 
 const criarDiasSelecao = () => {

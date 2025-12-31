@@ -1,0 +1,18 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Certifique-se de que seu model Trip está aqui embaixo
+model Trip {
+  id           String   @id @default(uuid())
+  destination  String
+  starts_at    DateTime
+  ends_at      DateTime
+
+  @@map("trips")
+}
